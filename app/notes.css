@@ -1,0 +1,171 @@
+#notes {
+  padding-top: 32px;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.shelf a {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: #eee8ff;
+  border: 2px solid var(--ink);
+  box-shadow: 0 5px var(--ink);
+  border-radius: 24px;
+  padding: 26px;
+}
+.shelf a:nth-child(4n + 2) {
+  background: #ffedcc;
+}
+.shelf a:nth-child(4n + 3) {
+  background: #e3ffaf;
+}
+.shelf a:nth-child(4n + 4) {
+  background: #dcf1ff;
+}
+.shelf a:hover {
+  transform: translateY(-4px);
+}
+.shelf img {
+  width: 20%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.shelf h3 {
+  margin: 9px 0;
+}
+.shelf a > svg {
+  align-self: flex-start;
+}
+.noteLink,
+.reader a,
+.printNote {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-weight: 800;
+  color: #1246ce;
+}
+.noteLink {
+  margin: 18px 0;
+}
+.reader {
+  max-width: 800px;
+  margin: auto;
+  padding: 30px 22px 75px;
+}
+.reader .row {
+  margin-bottom: 36px;
+  font-size: 15px;
+}
+.reader header {
+  display: block;
+  padding: clamp(24px, 4vw, 42px);
+  background: var(--blue);
+  color: white;
+  border-radius: 28px;
+  width: 100%;
+  z-index: auto;
+}
+.reader header img {
+  float: right;
+  width: 23%;
+  margin-left: 15px;
+}
+.reader h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  margin: 18px 0;
+  text-wrap: balance;
+}
+.reader p {
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.reader ol,
+.reader li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.reader ol {
+  list-style: none;
+  flex-wrap: wrap;
+  background: #e2ff9e;
+  padding: 22px;
+  border-radius: 18px;
+  font-weight: 800;
+  justify-content: center;
+}
+.reader h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  margin: 38px 0 12px;
+  letter-spacing: -0.02em;
+}
+.nextNote {
+  margin-top: 36px;
+  padding: 22px 0;
+  border-top: 2px solid;
+}
+@media (max-width: 940px) {
+  .shelf {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  #notes .row {
+    flex-direction: column;
+    gap: 22px;
+    align-items: stretch;
+  }
+  .shelf a {
+    gap: 12px;
+    padding: 19px;
+    position: relative;
+  }
+  .shelf h3 {
+    font-size: 22px;
+  }
+  .shelf p {
+    font-size: 15px;
+  }
+  .shelf a > svg {
+    display: none;
+  }
+  .reader .row {
+    font-size: 13px;
+  }
+  .reader header img {
+    width: 20%;
+  }
+}
+@media print {
+  .reader .row,
+  .reader img,
+  .reader .nextNote,
+  .reader .noteLink {
+    display: none;
+  }
+  .reader,
+  .reader header {
+    background: white;
+    color: black;
+    padding: 0;
+  }
+  .reader p {
+    font-size: 12pt;
+  }
+  .reader h1 {
+    font-size: 23pt;
+  }
+  .reader h2 {
+    font-size: 16pt;
+    break-after: avoid;
+    margin-top: 16pt;
+  }
+  .reader ol {
+    padding: 8pt 0;
+  }
+}

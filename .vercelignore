@@ -1,0 +1,12 @@
+.env*
+.next
+.vercel
+node_modules
+tmp
+previews
+test-results
+playwright-report
+*.zip
+*.log
+*.tsbuildinfo
+supabase
